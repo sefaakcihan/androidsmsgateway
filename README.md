@@ -1,8 +1,26 @@
-# SMS Portal
+# Android SMS Gateway — SMS Portal
 
-Android telefonları fiziksel SMS çıkış noktalarına dönüştüren, abonelik tabanlı bir SMS Gateway platformu.
+Android telefonları fiziksel SMS çıkış noktalarına (gateway) dönüştüren, PHP tabanlı, abonelik yönetimli self-hosted bir SMS Gateway platformu. Android cihazları SIM üzerinden gerçek SMS gönderir; panel üzerinden tekli/toplu SMS gönderimi, rehber yönetimi, zamanlama, kuyruk, API entegrasyonu, PayTR ile paket satışı ve admin paneli sunar.
 
-## Dizin Yapısı
+> Anahtar kelimeler: `android sms gateway` · `sms gateway` · `self-hosted sms gateway` · `bulk sms` · `sms api` · `php sms gateway` · `android sms sender` · `sim gateway` · `sms reseller` · `paytr sms` · `whatsapp sms` · `open source sms gateway`
+
+---
+
+## İçindekiler
+
+1. [Öne Çıkan Özellikler](#öne-çıkan-özellikler)
+2. [Dizin Yapısı](#dizin-yapısı)
+3. [Sistem Gereksinimleri](#sistem-gereksinimleri)
+4. [Kurulum](#kurulum)
+5. [Varsayılan Yönetici Hesabı](#varsayılan-yönetici-hesabı)
+6. [PayTR Kurulumu](#paytr-kurulumu)
+7. [Havale/EFT + WhatsApp Kurulumu](#havaleeft--whatsapp-kurulumu)
+8. [Harici Entegrasyon API](#harici-entegrasyon-api)
+9. [Android Uygulaması](#android-uygulaması)
+10. [Güvenlik](#güvenlik)
+11. [Sık Karşılaşılan Hosting Notları](#sık-karşılaşılan-hosting-notları)
+
+## Öne Çıkan Özellikler
 
 - `public/`: Web giriş noktası ve statik dosyalar
 - `app/`: Controller, model, core sınıflar ve view dosyaları
@@ -30,15 +48,37 @@ Android telefonları fiziksel SMS çıkış noktalarına dönüştüren, aboneli
 - Kullanıcı sözleşmesi kabulü, kabul tarihi, IP adresi ve tarayıcı bilgisi loglama
 - Android tarafında foreground service, polling, heartbeat, boot sonrası yeniden başlatma ve pil optimizasyonu uyarısı
 
+## Sistem Gereksinimleri
+
+- **PHP** ≥ 8.1 (PDO MySQL, mbstring, openssl, fileinfo extension'ları)
+- **MySQL** ≥ 5.7 / MariaDB ≥ 10.3
+- **Apache** veya **Nginx** (`mod_rewrite` / rewrite desteği) — paylaşımlı hostingde `.htaccess` kullanılır
+- HTTPS (PayTR callback ve güvenli oturum için zorunlu)
+- Yazılabilir `storage/` klasörü (log, rate-limit, APK upload)
+
 ## Kurulum
 
-1. Hosting panelinizden veya phpMyAdmin üzerinden veritabanını oluşturun.
-2. phpMyAdmin içinde ilgili veritabanını seçin.
-3. Temiz kurulum yapıyorsanız `database/schema.sql` dosyasını içe aktarın.
-4. Mevcut kurulumu güncelliyorsanız `database/migrate_2026_04_08_user_agreements.sql` dosyasını çalıştırın.
-5. PayTR ödeme altyapısını da eklemek için `database/migrate_2026_04_08_paytr_payments.sql` dosyasını çalıştırın.
-6. Havale/EFT WhatsApp ayarı için `database/migrate_2026_04_08_whatsapp_bank_transfer.sql` dosyasını çalıştırın.
-7. `.env` dosyasındaki veritabanı ve uygulama ayarlarını kendi ortamınıza göre güncelleyin.
+### 1. Veritabanı Hazırlığı
+
+1. Hosting panelinizden veya phpMyAdmin üzerinden boş bir veritabanı ve yetkili bir kullanıcı oluşturun.
+2. İlgili veritabanını phpMyAdmin içinde seçin.
+3. **Temiz kurulum** yapıyorsanız `database/schema.sql` dosyasını içe aktarın (tüm tablolar + seed verisi içerir).
+4. **Mevcut kurulumu güncelliyorsanız** sırasıyla migrasyon dosyalarını çalıştırın:
+   - `database/migrate_2026_04_08_contact_address.sql`
+   - `database/migrate_2026_04_08_user_agreements.sql`
+   - `database/migrate_2026_04_08_plan_limits.sql`
+   - `database/migrate_2026_04_08_paytr_payments.sql`
+   - `database/migrate_2026_04_08_whatsapp_bank_transfer.sql`
+
+### 2. Dosya Yükleme ve İzinler
+
+5. Proje dosyalarını sunucuya yükleyin (paylaşımlı hosting: `public_html/sms/` altına).
+6. `storage/` klasörünü ve alt klasörlerini (`logs`, `rate_limits`, `uploads`) yazılabilir yapın (`chmod -R 775 storage`).
+7. `index.php`, `.htaccess` ve `.env` dosyalarının gerçekten sunucuda olduğundan emin olun.
+
+### 3. Ortam Yapılandırması
+
+8. `.env` dosyasındaki veritabanı ve uygulama ayarlarını kendi ortamınıza göre güncelleyin.
 
 Örnek `.env`:
 
