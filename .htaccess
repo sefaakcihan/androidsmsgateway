@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(?:app|config|database|storage|android-app|public)/ - [F,L,NC]
+    RewriteRule ^(?:README\.md|\.env|\.env\.example|composer\.(json|lock))$ - [F,L,NC]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    RedirectMatch 403 ^/(app|config|database|storage|android-app|public)(/|$)
+</IfModule>

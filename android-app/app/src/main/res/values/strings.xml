@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">OfisHesap SMS Gateway</string>
+    <string name="app_badge">ANDROID SMS GATEWAY</string>
+    <string name="app_subtitle">Telefonu panele baglayin, gorevleri otomatik alin ve SMS gonderimini arka planda kesintisiz surdurun.</string>
+
+    <string name="fixed_server_label">Sabit API Sunucu URL</string>
+    <string name="status_title">Canli Durum</string>
+    <string name="actions_title">Hizli Islemler</string>
+    <string name="actions_subtitle">QR ile bagla, cihazi kaydet ve servisi tek ekrandan yonet.</string>
+
+    <string name="scan_qr">QR Tara ve Bagla</string>
+    <string name="register_device">Cihazi Kaydet / Yenile</string>
+    <string name="start_service">Servisi Baslat</string>
+    <string name="stop_service">Servisi Durdur</string>
+    <string name="service_toggle_start">Servisi Baslat</string>
+    <string name="service_toggle_stop">Servisi Durdur</string>
+    <string name="qr_connected_success">Basariyla baglandi</string>
+    <string name="battery_settings">Pil Optimizasyonunu Kapat</string>
+
+    <string name="notification_title">SMS Gateway aktif</string>
+    <string name="notification_text">SMS gorevleri arka planda surekli isleniyor.</string>
+    <string name="notification_channel_name">Gateway Service</string>
+    <string name="notification_channel_desc">Arka planda SMS gorevlerini isler ve servisi ayakta tutar.</string>
+</resources>

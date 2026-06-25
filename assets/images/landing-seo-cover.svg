@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B132B"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 120) rotate(30) scale(420 220)">
+      <stop stop-color="#2DD4BF" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 550) rotate(160) scale(380 220)">
+      <stop stop-color="#F59E0B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.18"/>
+  <rect x="128" y="152" width="84" height="84" rx="18" fill="#0F172A" stroke="white" stroke-opacity="0.28"/>
+  <text x="148" y="205" fill="white" font-family="Arial, sans-serif" font-size="34" font-weight="700">SMS</text>
+  <text x="240" y="194" fill="white" font-family="Arial, sans-serif" font-size="56" font-weight="700">SMS Portal</text>
+  <text x="240" y="250" fill="#C7D2FE" font-family="Arial, sans-serif" font-size="30" font-weight="500">Android Tabanlı SMS Gateway Platformu</text>
+  <text x="128" y="330" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="28" font-weight="500">Çoklu cihaz · API otomasyon · Planlı gönderim · Raporlama</text>
+  <rect x="128" y="388" width="308" height="78" rx="16" fill="#0EA5A4"/>
+  <text x="175" y="438" fill="white" font-family="Arial, sans-serif" font-size="30" font-weight="700">Hemen Başla</text>
+</svg>

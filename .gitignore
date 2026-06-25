@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Storage runtime
+/storage/logs/*.log
+/storage/rate_limits/*
+!/storage/rate_limits/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+# Android build artifacts
+/android-app/.gradle/
+/android-app/build/
+/android-app/app/build/
+/android-app/local.properties
+
+# Bundled distribution copies (redundant with repo root)
+/yukle/
+*.zip
